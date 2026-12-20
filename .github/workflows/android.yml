@@ -36,7 +36,7 @@ jobs:
       - name: Ensure Capacitor Android project exists
         run: |
           if [ ! -d "android" ]; then
-            npm install --no-save --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
+            npm install --no-save --legacy-peer-deps @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8
             npx cap add android
           fi
           npx cap sync android
