@@ -493,7 +493,7 @@ export const DataSyncView: React.FC<DataSyncViewProps> = ({
               <span>Android APK 云端打包（GitHub Actions）</span>
             </h2>
             <p className="text-xs text-[#6E6E73] mt-1 leading-relaxed">
-              仓库已预置 <code className="font-mono text-[#1D1D1F]">.github/workflows/android.yml</code> 与 <code className="font-mono text-[#1D1D1F]">capacitor.config.ts</code>，无需在 Windows 本机安装 Android Studio，推送至 GitHub 即可自动构建 APK。
+              仓库已预置 <code className="font-mono text-[#1D1D1F]">.github/workflows/android.yml</code> 与 <code className="font-mono text-[#1D1D1F]">capacitor.config.json</code>，无需在 Windows 本机安装 Android Studio，推送至 GitHub 即可自动构建 APK。
             </p>
           </div>
 

@@ -18,7 +18,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
 
       - uses: actions/setup-java@v6
         with:
@@ -30,13 +29,17 @@ jobs:
 
       - name: Install dependencies and build web bundle
         run: |
-          npm ci
+          if [ -f package-lock.json ]; then
+            npm ci --legacy-peer-deps
+          else
+            npm install --legacy-peer-deps
+          fi
           npm run build
 
       - name: Ensure Capacitor Android project exists
         run: |
           if [ ! -d "android" ]; then
-            npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+            npm install --no-save --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
             npx cap add android
           fi
           npx cap sync android
